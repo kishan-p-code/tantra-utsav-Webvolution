@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Webvolution (Web Designing Lab) 2026 | Tantra Utsav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-page:#f1f5f9;--bg-card:#fff;--bg-subtle:#f8fafc;
+  --primary:#4f46e5;--primary-hover:#4338ca;--primary-soft:#eef2ff;
+  --text-main:#0f172a;--text-secondary:#475569;--text-muted:#64748b;
+  --border:#e2e8f0;--radius:12px;
+  --shadow:0 1px 3px rgba(15,23,42,.06),0 4px 12px rgba(15,23,42,.04);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg-page);color:var(--text-main);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit;transition:background-color .15s,border-color .15s,color .15s,transform .15s}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+
+/* scroll progress */
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#94a3b8,#6366f1,#4f46e5);z-index:50}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;text-align:center;padding:48px 20px 56px;background:var(--bg-card);border-bottom:1px solid var(--border);display:flex;flex-direction:column;align-items:center}
+.hero>*:not(.gear):not(.time-portal):not(.glyph){position:relative;z-index:2}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spin-r{to{transform:rotate(-360deg)}}
+@keyframes portal{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.gear{position:absolute;font-size:9rem;line-height:1;color:rgba(79,70,229,.08);pointer-events:none;user-select:none;z-index:0}
+.gear-1{top:-28px;left:4%;animation:spin 26s linear infinite}
+.gear-2{bottom:-36px;right:4%;font-size:11rem;animation:spin-r 34s linear infinite}
+.time-portal{position:absolute;top:50%;left:50%;width:520px;height:520px;border-radius:50%;border:1.5px dashed rgba(79,70,229,.18);pointer-events:none;z-index:0;transform:translate(-50%,-50%);animation:portal 60s linear infinite}
+.time-portal::before{content:'';position:absolute;inset:40px;border-radius:50%;border:1.5px dotted rgba(79,70,229,.18)}
+/* rising code glyphs */
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.5}85%{opacity:.5}100%{transform:translateY(-440px) rotate(25deg);opacity:0}}
+.glyph{position:absolute;bottom:-30px;z-index:1;font:700 1.5rem/1 ui-monospace,Menlo,Consolas,monospace;color:var(--primary);opacity:0;pointer-events:none;user-select:none;animation:rise 9s linear infinite}
+
+.college-header-bar{width:100%;max-width:1020px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.header-logo{width:78px;height:78px;object-fit:contain;flex-shrink:0}
+.college-name{flex:1;font-size:.78rem;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.fest-name{display:inline-block;background:var(--primary-soft);color:var(--primary);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:999px;margin-bottom:18px}
+.main-title{font-size:3rem;font-weight:800;line-height:1.15;letter-spacing:-.03em;margin-bottom:6px}
+.subtitle{font-size:1.1rem;font-weight:500;color:var(--text-secondary);margin-bottom:10px}
+.tagline{font-size:1rem;color:var(--text-secondary);max-width:560px;margin-bottom:22px}
+.theme-text{font-size:.925rem;font-weight:600;color:var(--text-secondary);margin-bottom:26px;background:var(--bg-subtle);padding:8px 18px;border-radius:999px;border:1px solid var(--border)}
+
+/* ---------- Era machine (the one big moving piece) ---------- */
+.machine{width:100%;max-width:560px;margin:0 auto 28px}
+.win{--wbg:#fff;--wbar:#000080;--wbarc:#fff;--wfont:'Times New Roman',serif;--wcolor:#000;--wbtn:#c0c0c0;--wbtnc:#000;--wr:0px;--wbd:2px outset #fff;--wsh:none;
+  background:var(--wbg);border:var(--wbd);border-radius:var(--wr);box-shadow:var(--wsh);overflow:hidden;text-align:left;
+  transition:background .6s,border-radius .6s,box-shadow .6s;font-family:var(--wfont)}
+.win-bar{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--wbar);color:var(--wbarc);font:600 .78rem/1.2 var(--wfont);transition:background .6s,color .6s}
+.win-dots{display:flex;gap:5px}.win-dots i{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.55}
+.win-url{flex:1;text-align:center;font-size:.78rem;opacity:.95}
+.win-body{padding:26px 24px 22px;min-height:172px;color:var(--wcolor);background:var(--wbg);transition:background .6s,color .6s}
+.win-h{font-size:2rem;font-weight:700;letter-spacing:0;margin-bottom:6px;font-family:var(--wfont)}
+.win-p{font-size:.95rem;margin-bottom:16px;opacity:.85}
+.win-btn{display:inline-block;padding:8px 18px;font:600 .9rem var(--wfont);background:var(--wbtn);color:var(--wbtnc);border:var(--wbd);border-radius:var(--wr);transition:background .6s,color .6s}
+.win-badge{float:right;font:700 .72rem var(--wfont);padding:3px 8px;border:1px dashed currentColor;transform:rotate(4deg)}
+.win[data-era="0"]{}
+.win[data-era="1"]{--wbg:linear-gradient(#f4f9ff,#d8e9fb);--wbar:linear-gradient(#6fb1ff,#1f6fd6);--wfont:Verdana,Geneva,sans-serif;--wcolor:#17375e;--wbtn:linear-gradient(#ffd36b,#f08a00);--wbtnc:#fff;--wr:12px;--wbd:1px solid #6a9fdc;--wsh:0 10px 24px rgba(31,111,214,.35)}
+.win[data-era="1"] .win-h{text-shadow:0 2px 0 #fff,0 8px 8px rgba(0,0,0,.18)}
+.win[data-era="2"]{--wbg:#fff;--wbar:#fff;--wbarc:#334155;--wfont:'Helvetica Neue',Arial,sans-serif;--wcolor:#1e293b;--wbtn:#ff5a5f;--wbtnc:#fff;--wr:4px;--wbd:1px solid #e5e7eb;--wsh:0 2px 10px rgba(0,0,0,.12)}
+.win[data-era="2"] .win-h{font-weight:300;letter-spacing:-.02em}
+.win[data-era="3"]{--wbg:#fff;--wbar:#f8fafc;--wbarc:#475569;--wfont:'Inter',sans-serif;--wcolor:#0f172a;--wbtn:#4f46e5;--wbtnc:#fff;--wr:16px;--wbd:1px solid #e2e8f0;--wsh:0 20px 40px rgba(79,70,229,.18)}
+.win[data-era="3"] .win-h{font-weight:800;letter-spacing:-.03em}
+.win-h,.win-p,.win-btn,.win-url,.win-badge{transition:opacity .25s}
+.win.swap .win-h,.win.swap .win-p,.win.swap .win-btn{opacity:0}
+.era-track{display:flex;justify-content:space-between;align-items:center;margin-top:14px;position:relative}
+.era-track::before{content:'';position:absolute;left:8%;right:8%;top:50%;height:2px;background:var(--border);z-index:0}
+.era-track::after{content:'';position:absolute;left:8%;top:50%;height:2px;width:var(--fill,0%);background:var(--primary);z-index:0;transition:width .6s}
+.era-dot{position:relative;z-index:1;background:var(--bg-card);border:2px solid var(--border);border-radius:999px;padding:4px 14px;font:700 .78rem 'Inter',sans-serif;color:var(--text-muted);cursor:pointer;transition:all .3s}
+.era-dot[aria-pressed="true"]{border-color:var(--primary);color:#fff;background:var(--primary);transform:scale(1.1)}
+
+/* countdown */
+.countdown{display:flex;justify-content:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.countdown-item{background:var(--bg-subtle);border:1px solid var(--border);padding:14px 10px;border-radius:var(--radius);width:88px;display:flex;flex-direction:column;align-items:center;transition:transform .2s,border-color .2s}
+.countdown-item:hover{transform:translateY(-3px);border-color:rgba(79,70,229,.35)}
+.countdown-number{font-size:1.75rem;font-weight:800;color:var(--primary);line-height:1.1;font-variant-numeric:tabular-nums}
+@keyframes tick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+.countdown-number.tick{animation:tick .35s ease-out}
+.countdown-label{font-size:.72rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;letter-spacing:.05em;margin-top:4px}
+
+.btn-group{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 26px;font-size:.95rem;font-weight:600;color:#fff;background:var(--primary);border:1px solid transparent;border-radius:8px;cursor:pointer}
+.btn:hover{background:var(--primary-hover);transform:translateY(-1px)}
+.btn-dark{background:#0f172a}.btn-dark:hover{background:#1e293b}
+.btn-slate{background:#334155}.btn-slate:hover{background:#1e293b}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(79,70,229,.5)}100%{box-shadow:0 0 0 16px rgba(79,70,229,0)}}
+.btn-pulse{animation:pulse 2.2s infinite}
+
+/* marquee */
+.marquee{overflow:hidden;background:var(--text-main);color:#fff;border-bottom:1px solid var(--border)}
+.marquee-track{display:flex;width:max-content;animation:marq 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{padding:10px 28px;font:600 .85rem ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- Content ---------- */
+.container{max-width:980px;margin:0 auto;padding:40px 20px 56px;display:flex;flex-direction:column;gap:44px}
+.section-title{text-align:center;font-size:1.65rem;font-weight:700;margin-bottom:22px;letter-spacing:-.02em}
+.section-sub{text-align:center;color:var(--text-secondary);max-width:600px;margin:-12px auto 24px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.card h3{color:var(--primary);margin-bottom:14px;font-size:1.1rem;font-weight:700;border-bottom:1px solid var(--border);padding-bottom:10px}
+.card p{color:var(--text-secondary)}
+.card ul{list-style:none}
+.card ul li{margin-bottom:10px;padding-left:22px;position:relative;font-size:.96rem;color:var(--text-secondary)}
+.card ul li:last-child{margin-bottom:0}
+.card ul li::before{content:'•';position:absolute;left:4px;color:var(--primary);font-weight:700;font-size:1.1rem}
+.card ul li.no-dot{padding-left:0}.card ul li.no-dot::before{display:none}
+.card.banned li::before{content:'✕';color:#dc2626;font-size:.8rem;top:3px}
+.highlight-text{color:var(--primary);font-weight:600}
+.inline-link{color:var(--primary);font-weight:600;text-decoration:underline}
+.inline-link:hover{color:var(--primary-hover)}
+.reg-open-item{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+
+/* Evolution strip */
+.evo{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.evo-card{border-radius:var(--radius);padding:18px 16px;border:1px solid var(--border);min-height:170px;display:flex;flex-direction:column;gap:6px;transition:transform .3s}
+.evo-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.evo-card b{font-size:1.5rem;line-height:1.1}
+.evo-card small{font-size:.85rem;opacity:.85}
+.evo-card em{margin-top:auto;font-style:normal;font-size:.78rem;font-weight:700}
+.e0{background:#c0c0c0;color:#000;font-family:'Times New Roman',serif;border:2px outset #fff;border-radius:0}
+.e0 b{color:#0000ee;text-decoration:underline}
+.e1{background:linear-gradient(#f4f9ff,#cfe3fa);color:#17375e;font-family:Verdana,sans-serif;border-color:#6a9fdc;box-shadow:0 6px 14px rgba(31,111,214,.25)}
+.e2{background:#fff;color:#1e293b;font-family:'Helvetica Neue',Arial,sans-serif;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.e2 b{font-weight:300}
+.e3{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:0;box-shadow:0 12px 28px rgba(79,70,229,.35)}
+@keyframes blink{50%{opacity:0}}
+.blink{animation:blink 1s steps(2) infinite}
+
+/* reveal on scroll (evolution strip only) */
+.evo-card{opacity:0;transform:translateY(24px) scale(.96)}
+.evo.in .evo-card{opacity:1;transform:none;transition:opacity .6s,transform .6s}
+.evo.in .evo-card:nth-child(2){transition-delay:.25s}
+.evo.in .evo-card:nth-child(3){transition-delay:.5s}
+.evo.in .evo-card:nth-child(4){transition-delay:.75s}
+
+.venue-box{text-align:center;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:36px 24px;box-shadow:var(--shadow)}
+.venue-name{font-size:1.2rem;color:var(--primary);font-weight:700;margin-bottom:8px}
+.venue-address{font-weight:500;color:var(--text-secondary)}
+footer{text-align:center;padding:36px 20px;border-top:1px solid var(--border);background:var(--bg-card)}
+.footer-text{color:var(--text-muted);font-size:.875rem;margin-bottom:14px}
+
+@media (max-width:900px){.evo{grid-template-columns:1fr 1fr}}
+@media (max-width:768px){
+  .college-header-bar{gap:10px}.header-logo{width:52px;height:52px}.college-name{font-size:.68rem;line-height:1.35}
+  .main-title{font-size:2.1rem}.grid-2{grid-template-columns:1fr}
+  .countdown-item{width:76px}.countdown-number{font-size:1.45rem}
+  .btn-group{flex-direction:column;align-items:center;width:100%}.btn{width:100%;max-width:300px}
+  .section-title{font-size:1.45rem}.win-h{font-size:1.6rem}
+}
+@media (max-width:480px){.evo{grid-template-columns:1fr}.era-dot{padding:4px 9px;font-size:.7rem}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .evo-card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hero">
+  <div class="gear gear-1" aria-hidden="true">⚙</div>
+  <div class="gear gear-2" aria-hidden="true">⚙</div>
+  <div class="time-portal" aria-hidden="true"></div>
+  <span class="glyph" style="left:8%;animation-delay:0s">&lt;/&gt;</span>
+  <span class="glyph" style="left:20%;animation-delay:3s">{ }</span>
+  <span class="glyph" style="left:33%;animation-delay:6s">#</span>
+  <span class="glyph" style="left:66%;animation-delay:1.5s">&lt;div&gt;</span>
+  <span class="glyph" style="left:78%;animation-delay:4.5s">;</span>
+  <span class="glyph" style="left:91%;animation-delay:7.5s">( )</span>
+
+  <div class="college-header-bar">
+    <img src="./logo.png" alt="College Logo" class="header-logo">
+    <div class="college-name">BUNTS SANGHA MUMBAI’S ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &amp; SHOBHA JAYARAM SHETTY COLLEGE FOR BMS (AUTONOMOUS)</div>
+    <img src="./asjclogo%20.png" alt="Tantra Utsav Logo" class="header-logo">
+  </div>
+
+  <div class="fest-name">TANTRA UTSAV 2026-27 PRESENTS</div>
+  <h1 class="main-title">WEBVOLUTION</h1>
+  <h2 class="subtitle">Pure HTML, CSS &amp; JS Web Designing Lab</h2>
+  <p class="tagline">The web evolved from plain pages to living interfaces. Your turn: build the next stage in 2 hours.</p>
+
+  <div class="machine" aria-label="The web through the years">
+    <div class="win" id="win" data-era="0">
+      <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-url" id="winUrl">www.webvolution.com/1995</span></div>
+      <div class="win-body">
+        <span class="win-badge" id="winBadge">Under construction</span>
+        <div class="win-h" id="winH">WEBVOLUTION</div>
+        <p class="win-p" id="winP">Welcome to my homepage! You are visitor #000042.</p>
+        <span class="win-btn" id="winBtn">Click here</span>
+      </div>
+    </div>
+    <div class="era-track" id="eraTrack" role="group" aria-label="Choose an era">
+      <button class="era-dot" data-i="0" aria-pressed="true" style="font-family:inherit">1995</button>
+      <button class="era-dot" data-i="1" aria-pressed="false" style="font-family:inherit">2005</button>
+      <button class="era-dot" data-i="2" aria-pressed="false" style="font-family:inherit">2015</button>
+      <button class="era-dot" data-i="3" aria-pressed="false" style="font-family:inherit">2026</button>
+    </div>
+  </div>
+
+  <p class="theme-text">Individual Competition | 2-Hour Offline Lab Challenge</p>
+
+  <div class="countdown" id="countdown" aria-live="off">
+    <div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">Days</span></div>
+    <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Hours</span></div>
+    <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">Mins</span></div>
+    <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">Secs</span></div>
+  </div>
+
+  <div class="btn-group">
+    <a href="./register.html" class="btn btn-pulse">Register Now</a>
+    <a href="https://chat.whatsapp.com/E7KM1or8Z0n2y49pUjf702" class="btn btn-dark">Join WhatsApp Group</a>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>&lt;html&gt; &nbsp;•&nbsp; style { } &nbsp;•&nbsp; script() &nbsp;•&nbsp; 2 HOURS &nbsp;•&nbsp; NO FRAMEWORKS &nbsp;•&nbsp; NO INTERNET &nbsp;•&nbsp; ₹50 ENTRY &nbsp;•&nbsp; DEC 19, 2026 &nbsp;•&nbsp;</span>
+    <span>&lt;html&gt; &nbsp;•&nbsp; style { } &nbsp;•&nbsp; script() &nbsp;•&nbsp; 2 HOURS &nbsp;•&nbsp; NO FRAMEWORKS &nbsp;•&nbsp; NO INTERNET &nbsp;•&nbsp; ₹50 ENTRY &nbsp;•&nbsp; DEC 19, 2026 &nbsp;•&nbsp;</span>
+  </div>
+</div>
+
+<main class="container">
+  <section>
+    <h2 class="section-title">About Webvolution</h2>
+    <div class="card" style="text-align:center">
+      <p>WEBVOLUTION is an individual 2-hour web designing lab challenge open to all students from Technical and Non-Technical backgrounds. Craft a complete, original website using only vanilla HTML, CSS, and JavaScript with the officially provided asset pack.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Evolution of the Web</h2>
+    <p class="section-sub">Every era had its own look. You get one topic, two hours, and a blank file to add the next chapter.</p>
+    <div class="evo" id="evo">
+      <div class="evo-card e0"><b>1995</b><small>Plain HTML, tables, blue links and <span class="blink">▌</span></small><em>Static pages</em></div>
+      <div class="evo-card e1"><b>2005</b><small>Gradients, glossy buttons and drop shadows.</small><em>Styled pages</em></div>
+      <div class="evo-card e2"><b>2015</b><small>Flat colour, clean type and responsive layouts.</small><em>Responsive pages</em></div>
+      <div class="evo-card e3"><b>2026</b><small>Your build: pure HTML, CSS and JS.</small><em>Dec 19, you decide</em></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Competition Format &amp; Restrictions</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Format &amp; Time Limit</h3>
+        <ul>
+          <li><strong>Participation:</strong> Individual only (1 participant).</li>
+          <li><strong>Topic:</strong> Disclosed at the start of the event.</li>
+          <li><strong>Duration:</strong> 2 hours total.</li>
+          <li>Late submissions will incur direct disqualification.</li>
+        </ul>
+      </div>
+      <div class="card banned">
+        <h3>Technology Restrictions</h3>
+        <ul>
+          <li><strong>Permitted:</strong> Only HTML, CSS, and JavaScript.</li>
+          <li><strong>Strictly Prohibited:</strong> Frameworks, libraries, templates, or AI-generated assets (Bootstrap, Tailwind, React, external icon packs, online images).</li>
+          <li>Use only the officially provided asset pack.</li>
+          <li>No internet access during the competition.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Rules &amp; Conduct</h2>
+    <div class="card">
+      <h3><span class="highlight-text">Please read the rules carefully.</span></h3>
+      <ul>
+        <li><strong>Eligibility:</strong> Open to all students (Technical &amp; Non-Technical); Individual only.</li>
+        <li><strong>Registration Fee:</strong> ₹50 per person.</li>
+        <li>Participants must use only the official asset pack provided at the event.</li>
+        <li>No internet access, external code copying, or plagiarism of any form.</li>
+        <li>Use of electronic devices or any malicious software is strictly prohibited.</li>
+        <li>All design, code, and interactions must be created solely by the participant.</li>
+        <li>Judges’ decisions will be final and binding.</li>
+        <li class="reg-open-item no-dot">
+          <span class="highlight-text">Registration Open! (₹50 per person, individual participation)</span>
+          <a href="./register.html" class="inline-link" style="margin-left:8px">Fill Registration Form &rarr;</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Prizes &amp; Participation</h2>
+    <div class="card">
+      <ul>
+        <li>Exciting cash prizes &amp; trophies for winning participants!</li>
+        <li>All participants will receive a Certificate of Participation!</li>
+        <li>Open to eligible college students as per event guidelines.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Venue</h2>
+    <div class="venue-box">
+      <p class="venue-name">BUNTS SANGHA MUMBAI’S</p>
+      <p class="venue-address">ANNA LEELA COLLEGE OF COMMERCE AND ECONOMICS &amp;<br>SHOBHA JAYARAM SHETTY COLLEGE FOR BMS (AUTONOMOUS)</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Contact</h2>
+    <div class="venue-box">
+      <p class="venue-name">EVENT COORDINATORS</p>
+      <p class="venue-address"><strong>Tantra Utsav Web Lab Team</strong><br><strong>Email: tantrautsav26@gmail.com</strong></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-text">Stay updated with important announcements, schedules, and results.</p>
+  <div class="btn-group" style="margin-bottom:20px">
+    <a href="./register.html" class="btn" style="padding:10px 25px;font-size:.9rem">Register Now</a>
+    <a href="https://tantrautsav-2.vercel.app" class="btn btn-slate" style="padding:10px 25px;font-size:.9rem">All Tantra Utsav Events</a>
+  </div>
+  <p class="footer-text">&copy; 2026 Tantra Utsav - The Intercollegiate Tech Fest. All Rights Reserved.</p>
+</footer>
+
+<script>
+/* ---- Era machine ---- */
+const eras=[
+  {u:'www.webvolution.com/1995',h:'WEBVOLUTION',p:'Welcome to my homepage! You are visitor #000042.',b:'Click here',badge:'Under construction'},
+  {u:'webvolution.com/2005 ★ beta',h:'Webvolution',p:'Join the community. Now with shiny buttons!',b:'Sign up free',badge:'Web 2.0'},
+  {u:'webvolution.com',h:'Evolve your web.',p:'Flat, fast and works on your phone.',b:'Get started',badge:'Responsive'},
+  {u:'webvolution.com/2026',h:'Build what’s next.',p:'Pure HTML, CSS and JS. Two hours. One idea.',b:'Register now',badge:'Vanilla'}
+];
+const win=document.getElementById('win'),dots=[...document.querySelectorAll('.era-dot')],track=document.getElementById('eraTrack');
+let cur=0,timer,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setEra(i){
+  win.classList.add('swap');
+  setTimeout(()=>{
+    cur=i;win.dataset.era=i;const e=eras[i];
+    document.getElementById('winUrl').textContent=e.u;
+    document.getElementById('winH').textContent=e.h;
+    document.getElementById('winP').textContent=e.p;
+    document.getElementById('winBtn').textContent=e.b;
+    document.getElementById('winBadge').textContent=e.badge;
+    dots.forEach((d,k)=>d.setAttribute('aria-pressed',k===i));
+    track.style.setProperty('--fill',(i/3*84)+'%');
+    win.classList.remove('swap');
+  },220);
+}
+function start(){if(!reduce){clearInterval(timer);timer=setInterval(()=>setEra((cur+1)%eras.length),3000)}}
+dots.forEach(d=>d.addEventListener('click',()=>{setEra(+d.dataset.i);start()}));
+document.querySelector('.machine').addEventListener('mouseenter',()=>clearInterval(timer));
+document.querySelector('.machine').addEventListener('mouseleave',start);
+start();
+
+/* ---- Scroll progress + evolution reveal ---- */
+const bar=document.getElementById('progress');
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%';
+},{passive:true});
+const evo=document.getElementById('evo');
+if('IntersectionObserver' in window){
+  new IntersectionObserver((en,ob)=>{en.forEach(x=>{if(x.isIntersecting){evo.classList.add('in');ob.disconnect()}})},{threshold:.3}).observe(evo);
+}else{evo.classList.add('in')}
+
+/* ---- Countdown ---- */
+const target=new Date("Dec 19, 2026 09:00:00").getTime();
+const ids=['days','hours','minutes','seconds'],last={};
+function set(id,v){
+  const el=document.getElementById(id),t=v<10?'0'+v:''+v;
+  if(last[id]!==t){el.textContent=t;last[id]=t;el.classList.remove('tick');void el.offsetWidth;el.classList.add('tick')}
+}
+const x=setInterval(()=>{
+  const d=target-Date.now();
+  if(d<0){clearInterval(x);document.getElementById("countdown").innerHTML="<div class='countdown-item' style='width:100%;border-radius:10px;font-weight:700;color:#4f46e5'>EVENT DAY LIVE</div>";return}
+  set('days',Math.floor(d/864e5));
+  set('hours',Math.floor(d%864e5/36e5));
+  set('minutes',Math.floor(d%36e5/6e4));
+  set('seconds',Math.floor(d%6e4/1e3));
+},1000);
+</script>
+</body>
+</html>
